@@ -312,9 +312,10 @@ static void soem_main_thread(void *arg)
       }
       printf("\nRoundtrip time (usec): min %d max %d\n", min_time, max_time);
       fieldbus_stop(fieldbus);
-      free(fieldbus);
-      os_thread_exit();
    }
+
+   free(fieldbus);
+   os_thread_exit();
 }
 
 int run_simple_ng(char *ifname)

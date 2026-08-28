@@ -32,6 +32,7 @@ static boolean inOP;
 static uint8 currentgroup = 0;
 static uint32_t soem_cycle_us = 1000; /* default 1 ms */
 static ecx_contextt *g_ctx = NULL;    // Change to a pointer
+static boolean is_running = FALSE;
 
 typedef struct __attribute__((packed))
 {
@@ -434,6 +435,7 @@ static void soem_main_thread(void *arg)
    char *ifname = (char *)arg;
    needlf = FALSE;
    inOP = FALSE;
+   is_running = TRUE;
 
    printf("Starting XMC48 led demo (SOEM 2.0 API)\n");
 
@@ -441,7 +443,7 @@ static void soem_main_thread(void *arg)
    if (!IOmap)
    {
       printf("Failed to allocate IOMap\n");
-      return;
+      goto exit;
    }
 
    // Dynamically allocate memory for g_ctx
@@ -450,7 +452,7 @@ static void soem_main_thread(void *arg)
    {
       printf("Failed to allocate memory for g_ctx\n");
       os_free(IOmap);
-      return;
+      goto exit;
    }
 
    memset(g_ctx, 0, sizeof(ecx_contextt)); // Initialize memory
@@ -579,6 +581,10 @@ static void soem_main_thread(void *arg)
    // Free allocated memory
    os_free(g_ctx);
    os_free(IOmap);
+
+ exit:
+   is_running = FALSE;
+   os_thread_exit();
 }
 
 static void ecatcheck(void *arg)
@@ -661,7 +667,7 @@ static void ecatcheck(void *arg)
 
 int run_xmc48_demo(char *iface)
 {
-   if (main_thread)
+   if (is_running)
       return 0; /* already started */
 
    printf("SOEM (Simple Open EtherCAT Master)\nXMC48 Led Demo\n");
