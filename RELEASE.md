@@ -1,4 +1,13 @@
-# Simple Open EtherCAT Master (SOEM) Sample Application 
+# Simple Open EtherCAT Master (SOEM) Sample Application
+
+### v0.6.2
+
+* Fix an issue with loss of incoming characters in the shell
+
+### v0.6.1
+
+* fix(osal_rt): extend 32-bit timer to 64-bit
+* fix(oshw_xmc72): delay after init
 
 ### v0.6.0
 
@@ -9,9 +18,6 @@ Note : Due to limitations in modus toolbox environment there is currently no eas
 
 ##### Limitations :
 * Only Eclipse IDE for ModusToolbox supported.
-
-* Number of ports in the GSDML file is not correct
-  GSDML declares two ports, but the EVK only supports one port.
 
 * Previous version of ECM (ethernet connection manager) allowed setting mac address in cy_ecm_ethif_init(). The latest version of ECM (v2.1.0) have this configuration done in device configurator. No alternative option of setting mac address in runtime has been found.
 
